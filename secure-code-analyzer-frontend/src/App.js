@@ -40,6 +40,7 @@ import {
   PlayArrow as PlayIcon,
 } from "@mui/icons-material";
 import axios from "axios";
+import API_BASE_URL from "./config";
 import { BarChart, Bar, XAxis, YAxis, Tooltip as ReTooltip, ResponsiveContainer } from "recharts";
 
 const SEVERITY_COLORS = {
@@ -221,7 +222,7 @@ function App() {
   const loadReport = () => {
     setLoading(true);
     axios
-      .get("/reports/report.json")
+      .get(`${API_BASE_URL}/reports/report.json`)
       .then((res) => {
         setIssues(res.data);
         setLoading(false);
@@ -266,7 +267,7 @@ function App() {
   const pagedIssues = filteredIssues.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const handleDownload = (format) => {
-    const url = `/reports/report.${format}`;
+    const url = `${API_BASE_URL}/reports/report.${format}`;
     axios
       .get(url, { responseType: format === "html" ? "blob" : "text" })
       .then((res) => {
@@ -297,7 +298,7 @@ function App() {
     formData.append("files", selectedFile); // ✅ backend expects "files"
 
     axios
-      .post("/scan", formData, { headers: { "Content-Type": "multipart/form-data" } })
+      .post(`${API_BASE_URL}/scan`, formData, { headers: { "Content-Type": "multipart/form-data" } })
       .then(() => {
         alert("✅ Scan completed. Report updated!");
         setSelectedFile(null);

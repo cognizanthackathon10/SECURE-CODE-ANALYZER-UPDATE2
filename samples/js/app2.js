@@ -1,4 +1,4 @@
-/*// ==========================
+// ==========================
 // Broken Access Control
 // ==========================
 // JS-CLIENT-AUTH-001
@@ -29,4 +29,4 @@ fetch(userUrl);
 // Info Disclosure
 // ==========================
 // JS-CONSOLE-001
-console.log("Debug: reached end of app2.js");*/
+console.log("Debug: reached end of app2.js");

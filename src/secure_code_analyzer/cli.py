@@ -22,12 +22,12 @@ def collect_files(paths):
     files = []
     for path in paths:
         if os.path.isfile(path):
-            if path.endswith((".js", ".php")):
+            if path.endswith((".js", ".php", ".py", ".java")):
                 files.append(path)
         elif os.path.isdir(path):
             for root, _, filenames in os.walk(path):
                 for fname in filenames:
-                    if fname.endswith((".js", ".php")):
+                    if fname.endswith((".js", ".php", ".py", ".java")):
                         files.append(os.path.join(root, fname))
         else:
             print(f"[WARNING] {path} does not exist, skipping.")
@@ -66,7 +66,7 @@ def cli_mode(args):
     """Run in classic CLI mode."""
     files_to_scan = collect_files(args.targets)
     if not files_to_scan:
-        print("❌ No .js or .php files found to scan.")
+        print("❌ No .js, .php, .py, .java files found to scan.")
         sys.exit(1)
 
     all_issues = run_scan(files_to_scan)
